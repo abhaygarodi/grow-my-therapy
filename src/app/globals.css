@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #5B7B6F;
+  --color-primary-dark: #4A6A5E;
+  --color-primary-light: #6E8E82;
+  --color-secondary: #F5F0EB;
+  --color-accent: #C4956A;
+  --color-accent-dark: #B17F55;
+  --color-accent-light: #D4AB85;
+  --color-dark: #2D3B36;
+  --color-muted: #8FA89B;
+  --color-cream: #FAF8F5;
+  --color-white: #FFFFFF;
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-dark);
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--color-dark);
+}
+
+/* Smooth section transitions */
+section {
+  position: relative;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(91, 123, 111, 0.2);
+  color: var(--color-dark);
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animation-delay-600 {
+  animation-delay: 0.6s;
+}
+
+/* ===== HEADER NAVIGATION ===== */
+
+/* Desktop nav: visible by default */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Mobile hamburger button: hidden by default */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Mobile slide-down menu: hidden by default on desktop */
+.mobile-menu {
+  display: none;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Tablet and below (≤1024px) */
+@media (max-width: 1024px) {
+  .about-grid {
+    gap: 48px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+}
+
+/* Tablet portrait and below (≤768px) */
+@media (max-width: 768px) {
+
+  /* Header - hide desktop nav, show mobile hamburger */
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .mobile-menu {
+    display: block !important;
+  }
+
+  /* Logo - slightly smaller on mobile */
+  .header-logo-name {
+    font-size: 1.25rem !important;
+  }
+
+  .header-logo-subtitle {
+    font-size: 0.65rem !important;
+  }
+
+  /* About Section - stack vertically */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  /* Services Section - single column */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Testimonials - single column */
+  .testimonials-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Credentials - single column */
+  .credentials-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* Office Image Grid - stack */
+  .office-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 250px 200px 200px !important;
+  }
+
+  .office-grid>div:first-child {
+    grid-row: auto !important;
+  }
+
+  /* Office Info Grid - single column */
+  .office-info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Footer - 2 column on tablet */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+
+  /* Hero section - reduce padding */
+  #home>div:nth-child(4) {
+    padding: 100px 20px 60px !important;
+  }
+
+  /* CTA Banner - reduce padding */
+  #contact {
+    padding: 72px 20px !important;
+  }
+
+  /* FAQ section - reduce padding */
+  #faq {
+    padding: 72px 16px !important;
+  }
+
+  /* Section padding reduction */
+  #about,
+  #services,
+  #office {
+    padding: 72px 16px !important;
+  }
+
+  /* About section qualifications */
+  #qualifications {
+    padding: 72px 16px !important;
+  }
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+
+  /* Footer - single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+
+  /* Office image grid - smaller images */
+  .office-grid {
+    grid-template-rows: 220px 180px 180px !important;
+  }
+
+  /* Section padding - tighter on mobile */
+  #about,
+  #services,
+  #office,
+  #qualifications {
+    padding: 56px 16px !important;
+  }
+
+  #contact {
+    padding: 56px 16px !important;
+  }
+
+  #faq {
+    padding: 56px 12px !important;
+  }
+
+  /* Hero - compact mobile */
+  #home>div:nth-child(4) {
+    padding: 80px 16px 48px !important;
+  }
+
+  /* CTA buttons on mobile - full width */
+  .hero-ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .hero-ctas a {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cta-buttons {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .cta-buttons a {
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Trust indicators - column layout on small mobile */
+  .trust-indicators {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+}
